@@ -62,7 +62,7 @@
 .typ b{color:var(--bordo)}
 .pilot{display:inline-block;margin-top:4px;background:var(--bordo);color:#FFFFFF;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
 .band{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%, #A3226B 0%, var(--band) 55%, #6E0A44 100%)}
-.band-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.band-art{position:absolute;left:0;right:0;bottom:0;width:100%;height:80px;pointer-events:none}
 .band .in{position:relative}
 .kicker{font-family:var(--f-display);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--band-muted);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px}
 .band h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.01em}
@@ -162,20 +162,21 @@ p{margin:0}
 
 /* banda */
 .band{background:var(--band);color:var(--band-ink)}
-.band .in{padding-block:48px 84px;display:flex;justify-content:center;text-align:center}
-@media (max-width:860px){.band .in{grid-template-columns:1fr}}
-.brand{display:flex;flex-direction:column;gap:14px;min-width:0;align-items:center;max-width:1080px;width:100%}
-.logo{background:#FFFFFF;border-radius:10px;padding:12px 16px;align-self:flex-start;display:flex}
-.logo img{width:210px;height:auto;display:block}
-.band h1{font-size:clamp(32px,5vw,52px);font-weight:700;color:var(--band-ink)}
-.band .hand{font-size:26px;color:var(--band-muted)}
-.band p.sub{color:var(--band-muted);max-width:75ch;font-size:16px}
-.purp{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;counter-reset:p;text-align:left}
-.purp li{counter-increment:p;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:14px;font-size:14px;color:var(--band-muted);display:block;min-width:0;line-height:1.45}
-.purp li::before{content:counter(p);display:block;margin-bottom:8px;font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--band-ink);line-height:1}
+.band{position:relative;overflow:hidden}
+.band .in.cover{position:relative;padding-block:64px 96px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.cv-text{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px;min-width:0}
+.cv-eyebrow{font-family:var(--f-display);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted)}
+.band h1{font-size:clamp(38px,6.4vw,76px);font-weight:700;color:var(--band-ink);line-height:1;letter-spacing:-.01em}
+.band h1 span{display:block;color:#9FE3B8}
+.band p.sub{color:var(--band-muted);max-width:54ch;font-size:17px;margin:0;text-wrap:pretty}
+.cv-art{position:absolute;z-index:0;top:-10px;left:clamp(160px,32vw,420px);width:460px;max-width:none;height:auto;display:block;pointer-events:none}
+.purp{position:relative;z-index:1}
+.purp{grid-column:1/-1;list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;width:100%;counter-reset:p;text-align:left}
+.purp li{counter-increment:p;border-top:2px solid rgba(255,255,255,.35);padding-top:14px;font-size:14px;color:var(--band-muted);display:block;min-width:0;line-height:1.5}
+.purp li::before{content:"0" counter(p);display:block;margin-bottom:8px;font-family:var(--f-display);font-weight:700;font-size:28px;color:#9FE3B8;line-height:1}
 .purp li b{color:var(--band-ink);font-weight:600}
-@media (max-width:900px){.purp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.purp{grid-template-columns:1fr}}
+@media (max-width:860px){.band .in.cover{padding-block:44px 84px}.cv-art{width:340px;left:auto;right:-60px;top:0}.purp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.purp{grid-template-columns:1fr;gap:18px}.cv-art{width:280px;right:-70px}}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .kpi{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .kpi .v{font-family:var(--f-display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--band-ink)}
@@ -505,23 +506,36 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 
 
 <div class="band">
-  <svg class="band-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg class="band-art" viewBox="0 340 1200 80" preserveAspectRatio="none" aria-hidden="true">
     <path d="M-40 404 C 300 372, 700 356, 1240 372" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/>
     <path d="M-40 418 C 320 392, 720 380, 1240 394" fill="none" stroke="#00853E" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
-    <g transform="translate(1010 70) rotate(-18)" fill="#00853E"><path d="M0 70 C 6 26, 44 2, 96 0 C 88 46, 52 76, 0 70 Z" opacity=".85"/><path d="M0 70 C -10 30, 6 -6, 44 -30 C 56 16, 40 56, 0 70 Z" opacity=".6"/></g>
-    <g transform="translate(130 90) rotate(160) scale(.6)" fill="#FFFFFF" opacity=".12"><path d="M0 70 C 6 26, 44 2, 96 0 C 88 46, 52 76, 0 70 Z"/></g>
   </svg>
-  <div class="in">
-  <div class="brand">
-    <h1>Mapa de financiamiento 2027</h1>
-    <p class="sub">Una herramienta del equipo de la Fundación Protestante Hora de Obrar (HdO) para:</p>
-    <ol class="purp">
+  <div class="in cover">
+  <div class="cv-text">
+    <div class="cv-eyebrow">Fundación Protestante Hora de Obrar (HdO) · Desarrollo Institucional</div>
+    <h1>Mapa de financiamiento <span>2027</span></h1>
+    <p class="sub">Una herramienta del equipo para ver qué está cambiando y hacia dónde queremos ir.</p>
+  </div>
+  <svg class="cv-art" viewBox="0 0 400 340" aria-hidden="true">
+    <circle cx="200" cy="170" r="160" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-dasharray="3 7"/>
+    <circle cx="200" cy="170" r="108" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <circle cx="170" cy="172" r="74" fill="#FFFFFF" fill-opacity=".08"/>
+    <circle cx="268" cy="118" r="50" fill="#9FE3B8" fill-opacity=".28"/>
+    <circle cx="276" cy="232" r="36" fill="#FFD166" fill-opacity=".3"/>
+    <circle cx="110" cy="84" r="24" fill="#9FE3B8" fill-opacity=".25"/>
+    <circle cx="96" cy="250" r="20" fill="#FF8A80" fill-opacity=".28"/>
+    <circle cx="352" cy="178" r="14" fill="#FFFFFF" fill-opacity=".18"/>
+    <circle cx="196" cy="36" r="10" fill="#FFD166" fill-opacity=".35"/>
+    <circle cx="44" cy="168" r="9" fill="#FFFFFF" fill-opacity=".18"/>
+    <circle cx="190" cy="314" r="12" fill="#FFFFFF" fill-opacity=".14"/>
+    <circle cx="340" cy="60" r="7" fill="#FFFFFF" fill-opacity=".22"/>
+  </svg>
+  <ol class="purp">
       <li><b>Construir una imagen del escenario</b> que refleje las miradas de todo el equipo.</li>
       <li><b>Identificar desafíos y oportunidades</b>, y las estrategias para afrontarlos.</li>
       <li><b>Mapear actores</b> de interés y prioridad.</li>
       <li><b>Consensuar una estrategia común</b> que aúne los esfuerzos de todas las áreas hacia un mismo objetivo.</li>
-    </ol>
-  </div>
+  </ol>
   <div class="kpis" id="kpis" hidden></div>
 </div></div>
 
@@ -537,7 +551,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <ul class="tens">
         <li><span>Alinearnos con lo que pide el mercado</span><i>↔</i><span>Sostener nuestra identidad y enfoque de derechos</span></li>
         <li><span>Tiempo para postular y rendir</span><i>↔</i><span>Tiempo del equipo para retroalimentar desde el territorio y con datos locales</span></li>
-        <li><span>Base estable en la cooperación eclesial, con retrocesos y baja del volumen de financiamiento</span><i>↔</i><span>Necesidad de diversificar en cooperación no eclesial</span></li>
+        <li><span>Base estable en la cooperación eclesial, con retrocesos y baja del volumen de financiamiento</span><i>↔</i><span>Necesidad de diversificar en cooperación eclesial y no eclesial</span></li>
         <li><span>Programas y proyectos multianuales continuos</span><i>↔</i><span>Se financian proyectos anuales: tendencia a reducir los multianuales</span></li>
         <li><span>Fondos chicos y accesibles</span><i>↔</i><span>Escala de una organización intermedia, que no nos vuelve prioritarios</span></li>
         <li><span>Nuestra agenda de derechos</span><i>↔</i><span>Poco atractiva para Estados liberales y de derecha y para el sector corporativo</span></li>
@@ -571,7 +585,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <div class="sec-head">
     <div class="eyebrow">01 · Constelación de fuentes</div>
     <h2>Cada círculo es una fuente, del tamaño de su aporte</h2>
-    <p class="lede">Tocá un círculo para cambiar la tendencia de cada fuente. Los colores se explican en el panel.</p>
+    <p class="lede">El porcentaje es la parte del total de ingresos proyectados para 2027. Tocá un círculo para cambiar la tendencia de cada fuente. Los colores se explican en el panel.</p>
   </div>
   <div class="const">
     <div class="panelbox">
@@ -599,12 +613,12 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <div class="sec-head">
     <div class="eyebrow">02 · Flujos</div>
     <h2>De dónde vienen y a dónde van los auspicios</h2>
-    <p class="lede">A la izquierda las fuentes, a la derecha las líneas de trabajo. El grosor es el monto y el color sigue el semáforo, así se ve qué líneas reciben fondos en riesgo. Tocá el nombre de una fuente para cambiar su color; el cambio se refleja en toda la página. Pasá el cursor por una fuente o una línea para aislar sus flujos.</p>
+    <p class="lede">A la izquierda las fuentes, a la derecha las líneas de trabajo. El grosor es la proporción del total de ingresos proyectados y el color sigue el semáforo, así se ve qué líneas reciben fondos en riesgo. Tocá el nombre de una fuente para cambiar su color; el cambio se refleja en toda la página. Pasá el cursor por una fuente o una línea para aislar sus flujos.</p>
   </div>
   <div class="panelbox">
     <div class="scroll"><svg id="sankey" viewBox="0 0 960 660" role="img" aria-label="Diagrama de flujos de fuentes a líneas de trabajo"></svg></div>
     <details>
-      <summary>Ver la tabla completa</summary>
+      <summary>Ver la tabla completa, con montos en euros</summary>
       <div class="scroll"><table class="mx" id="mx"></table></div>
     </details>
   </div>
@@ -614,7 +628,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <div class="sec-head">
     <div class="eyebrow">03 · Dependencia por línea</div>
     <h2>Qué líneas quedan más expuestas</h2>
-    <p class="lede">Cada barra es una línea, dividida por fuente y coloreada según el semáforo. Las marcadas dependen de una sola fuente: si esa fuente reduce o se va, la línea entera queda sin respaldo.</p>
+    <p class="lede">Cada barra es una línea, con el porcentaje del total que recibe, dividida por fuente y coloreada según el semáforo. Las marcadas dependen de una sola fuente: si esa fuente reduce o se va, la línea entera queda sin respaldo.</p>
   </div>
   <div class="panelbox"><div class="lines" id="lines"></div></div>
   <div class="legend">
@@ -636,7 +650,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
       <div><b>Una identidad propia para Crece Selva</b><span>Instagram y página de donaciones propios. Las empresas lo comunican como causa: El Mueble lo presenta como "Comprás El Mueble, plantás un árbol".</span></div>
       <div><b>Proyectos acotados con resultados visibles</b><span>Árboles, hectáreas y familias son fáciles de mostrar y de financiar. Compartimentar el trabajo en proyectos de menor escala abre más puertas.</span></div>
       <div><b>Visibilidad en redes internacionales</b><span>ACT Alianza difundió Crece Selva en la COP29, el proyecto figura en la plataforma de la Década de la ONU para la Restauración de Ecosistemas y estamos acreditados ante la Convención de las Naciones Unidas de Lucha contra la Desertificación (UNCCD).</span></div>
-      <div><b>Campañas con sentido de urgencia</b><span>La campaña de Emergencia Alimentaria recaudó más de $39 millones desde mayo de 2024.</span></div>
+      <div><b>Campañas con sentido de urgencia</b><span>La campaña de Emergencia Alimentaria recaudó más de $44 millones desde mayo de 2024, equivalentes a 14,4 toneladas de alimentos.</span></div>
       <div><b>Campañas con destino a la fundación</b><span>La campaña de Navidad 2025, destinada a la fundación, recaudó unas tres veces más que la de 2024.</span></div>
       <div><b>Campañas junto a las iglesias</b><span><i>Schritte, die Wurzeln schlagen</i> con Westfalia, como piloto de colaboración Argentina–Alemania.</span></div>
       <div><b>Consorcios que abren puertas</b><span>Con Pan para el Mundo (PPM), en consorcio, accedimos a un fondo de la Unión Europea (Tape Porã).</span></div>
@@ -650,9 +664,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <article class="viz">
       <div class="eyebrow">Donantes individuales</div>
       <h3>Donantes mensuales por año</h3>
-      <svg class="bars" id="bars" viewBox="0 0 300 150" role="img" aria-label="Donantes mensuales: 2022 19, 2023 20, 2024 37, 2025 53, 2026 parcial 47"></svg>
-      <p class="note">2026 es parcial (enero–mayo). La campaña de emergencia alimentaria bajó de 19 a 13 aportantes mensuales.</p>
-      <div class="callout"><b>Ampliar contactos</b><span>La base de 742 ex voluntaries de la IERP tiene mail y formulario listos. El envío está bloqueado por configuración y la tasa de respuesta esperada es baja.</span></div>
+      <svg class="bars" id="bars" viewBox="0 0 300 150" role="img" aria-label="Donantes mensuales: 2022 16, 2023 18, 2024 36, 2025 50, 2026 46"></svg>
     </article>
     <article class="viz">
       <div class="eyebrow">Empresas</div>
@@ -669,16 +681,16 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 
   <article class="panelbox postu">
     <div class="eyebrow">Postulaciones 2026</div>
-    <h3>29 postulaciones presentadas en el año</h3>
+    <h3>33 postulaciones presentadas en el año</h3>
     <div class="prows">
-      <div class="prow"><div class="plab">Eclesial<small>7 aprobadas · 1 esperando respuesta</small></div><div class="sq" aria-hidden="true"><i class="w-ok" title="Iglesia Westfalia: Aprobada"></i><i class="w-ok" title="OGA OPM: Aprobada"></i><i class="w-ok" title="ACT Alianza: Aprobada"></i><i class="w-ok" title="Konfirmandengabe 2027: Aprobada"></i><i class="w-ok" title="OGA: Aprobada"></i><i class="w-ok" title="ContribYoute: Aprobada"></i><i class="w-ok" title="Baden: Aprobada"></i><i class="w-eval" title="Renania: Esperando respuesta"></i></div></div>
-      <div class="prow"><div class="plab">Internacional<small>2 aprobadas · 11 esperando respuesta · 8 no aprobadas</small></div><div class="sq" aria-hidden="true"><i class="w-ok" title="UNFPA: Aprobada"></i><i class="w-ok" title="Embajada Suiza - Cámara de Comercio Suizo-Argentina: Aprobada"></i><i class="w-eval" title="FID: Esperando respuesta"></i><i class="w-eval" title="AJA Foundation: Esperando respuesta"></i><i class="w-eval" title="BBVA Premio a la Biodiversidad: Esperando respuesta"></i><i class="w-eval" title="Terra Global Capital: Esperando respuesta"></i><i class="w-eval" title="Earthna Prize: Esperando respuesta"></i><i class="w-eval" title="GEF: Esperando respuesta"></i><i class="w-eval" title="Equality Fund: Esperando respuesta"></i><i class="w-eval" title="Ernst von Siemens Music Foundation: Esperando respuesta"></i><i class="w-eval" title="Embajada Checa: Esperando respuesta"></i><i class="w-eval" title="BIE-Cosmos Prize, Expo 2027 Yokohama: Esperando respuesta"></i><i class="w-eval" title="Atlassian: Esperando respuesta"></i><i class="w-no" title="The Keeling Curve Prize: No aprobada"></i><i class="w-no" title="Embajada de Alemania - Microproyectos: No aprobada"></i><i class="w-no" title="Fondo de Iniciativas Locales (Australia, Canadá y Nueva Zelanda): No aprobada"></i><i class="w-no" title="Templeton: No aprobada"></i><i class="w-no" title="GFCF: No aprobada"></i><i class="w-no" title="BBVA: No aprobada"></i><i class="w-no" title="Grupo San Cristóbal: No aprobada"></i><i class="w-no" title="Two For The Trails: No aprobada"></i></div></div>
+      <div class="prow"><div class="plab">Eclesial<small>9 aprobadas · 1 esperando respuesta</small></div><div class="sq" aria-hidden="true"><i class="w-ok" title="Iglesia Westfalia: Aprobada"></i><i class="w-ok" title="OGA OPM: Aprobada"></i><i class="w-ok" title="ACT Alianza: Aprobada"></i><i class="w-ok" title="Konfirmandengabe 2027: Aprobada"></i><i class="w-ok" title="OGA: Aprobada"></i><i class="w-ok" title="ContribYoute: Aprobada"></i><i class="w-ok" title="Baden: Aprobada"></i><i class="w-ok" title="Consorcio ACT Alianza: Aprobada"></i><i class="w-ok" title="IERBA: Aprobada"></i><i class="w-eval" title="Renania: Esperando respuesta"></i></div></div>
+      <div class="prow"><div class="plab">Internacional<small>2 aprobadas · 10 esperando respuesta · 11 no aprobadas</small></div><div class="sq" aria-hidden="true"><i class="w-ok" title="UNFPA: Aprobada"></i><i class="w-ok" title="Embajada Suiza - Cámara de Comercio Suizo-Argentina: Aprobada"></i><i class="w-eval" title="FID: Esperando respuesta"></i><i class="w-eval" title="AJA Foundation: Esperando respuesta"></i><i class="w-eval" title="Earthna Prize: Esperando respuesta"></i><i class="w-eval" title="GEF: Esperando respuesta"></i><i class="w-eval" title="Equality Fund: Esperando respuesta"></i><i class="w-eval" title="Ernst von Siemens Music Foundation: Esperando respuesta"></i><i class="w-eval" title="Embajada Checa: Esperando respuesta"></i><i class="w-eval" title="BIE-Cosmos Prize, Expo 2027 Yokohama: Esperando respuesta"></i><i class="w-eval" title="Atlassian: Esperando respuesta"></i><i class="w-eval" title="Global EbA Fund: Esperando respuesta"></i><i class="w-no" title="The Keeling Curve Prize: No aprobada"></i><i class="w-no" title="Embajada de Alemania - Microproyectos: No aprobada"></i><i class="w-no" title="Fondo de Iniciativas Locales (Australia, Canadá y Nueva Zelanda): No aprobada"></i><i class="w-no" title="Templeton: No aprobada"></i><i class="w-no" title="GFCF: No aprobada"></i><i class="w-no" title="BBVA Premio a la Biodiversidad: No aprobada"></i><i class="w-no" title="Win Win Award: No aprobada"></i><i class="w-no" title="Terra Global Capital: No aprobada"></i><i class="w-no" title="BBVA: No aprobada"></i><i class="w-no" title="Grupo San Cristóbal: No aprobada"></i><i class="w-no" title="Two For The Trails: No aprobada"></i></div></div>
     </div>
     <div class="lg"><span><i class="w-ok"></i>Aprobada</span><span><i class="w-eval"></i>Esperando respuesta</span><span><i class="w-no"></i>No aprobada</span></div>
-    <p class="decide">La cooperación eclesial aprobó casi todo lo que se le presentó. En la internacional, de las 10 postulaciones ya resueltas se aprobaron 2: es el espacio con más competencia, donde los consorcios suman respaldo.</p>
+    <p class="decide">La cooperación eclesial aprobó casi todo lo que se le presentó. En la internacional, de las 13 postulaciones ya resueltas se aprobaron 2: es el espacio con más competencia, donde los consorcios suman respaldo.</p>
     <details>
-      <summary>Ver las 29 postulaciones</summary>
-      <div class="scroll"><table class="ptab"><thead><tr><th>Mes</th><th>Convocatoria</th><th>Tipo</th><th>Presenta</th><th>Proyecto</th><th>Estado</th></tr></thead><tbody><tr><td>Enero</td><td><b>The Keeling Curve Prize</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Enero</td><td><b>Embajada de Alemania - Microproyectos</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Enero</td><td><b>Iglesia Westfalia</b></td><td>Eclesial</td><td>HDO</td><td>Apoyos varios</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Enero</td><td><b>OGA OPM</b></td><td>Eclesial</td><td>HDO</td><td>Género</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Febrero</td><td><b>Fondo de Iniciativas Locales (Australia, Canadá y Nueva Zelanda)</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Febrero</td><td><b>FID</b></td><td>Internacional</td><td>HDO + SEDi</td><td>Crece Selva Misionera + SEDi (Perutí)</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Marzo</td><td><b>Templeton</b></td><td>Internacional</td><td>HDO</td><td>Comunidades de fe en un mundo polarizado</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Marzo</td><td><b>AJA Foundation</b></td><td>Internacional</td><td>HDO</td><td>Fortalecimiento Mbyá (agua)</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Marzo</td><td><b>GFCF</b></td><td>Internacional</td><td>HDO</td><td>Fortalecimiento Mbyá (17 comunidades)</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Abril</td><td><b>UNFPA</b></td><td>Internacional</td><td>HDO</td><td>ESI en Misiones</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Abril</td><td><b>BBVA Premio a la Biodiversidad</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Abril</td><td><b>ACT Alianza</b></td><td>Eclesial</td><td>HDO</td><td>Anfitrionaje del Fondo Regional</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Mayo</td><td><b>Renania</b></td><td>Eclesial</td><td>HDO</td><td>Fortalecimiento Mbyá</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Mayo</td><td><b>Embajada Suiza - Cámara de Comercio Suizo-Argentina</b></td><td>Internacional</td><td>HDO</td><td>Fortalecimiento Mbyá (premio)</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Mayo</td><td><b>Konfirmandengabe 2027</b></td><td>Eclesial</td><td>HDO</td><td>Crece Selva Misionera y fundación</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Mayo</td><td><b>OGA</b></td><td>Eclesial</td><td>HDO</td><td>Construcción Ruiz de Montoya</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Mayo</td><td><b>ContribYoute</b></td><td>Eclesial</td><td>HDO</td><td>Construcción Ruiz de Montoya</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Mayo</td><td><b>Baden</b></td><td>Eclesial</td><td>HDO</td><td>ASE</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Junio</td><td><b>Terra Global Capital</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Junio</td><td><b>BBVA</b></td><td>Internacional</td><td>HDO</td><td>Fortalecimiento Mbyá (taller de arte)</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Julio</td><td><b>Earthna Prize</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Agosto</td><td><b>Grupo San Cristóbal</b></td><td>Internacional</td><td>HDO</td><td>Fortalecimiento Mbyá (taller de arte)</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Agosto</td><td><b>Two For The Trails</b></td><td>Internacional</td><td>HDO</td><td>Corredor Verde y Ciclovía Crespo–Racedo</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Septiembre</td><td><b>GEF</b></td><td>Internacional</td><td>HDO</td><td>Bosque Atlántico y Gran Chaco</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Septiembre</td><td><b>Equality Fund</b></td><td>Internacional</td><td>Grupo Feminista de Lima</td><td>Grupo Feminista de Lima</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Septiembre</td><td><b>Ernst von Siemens Music Foundation</b></td><td>Internacional</td><td>HDO</td><td>ASE</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Octubre</td><td><b>Embajada Checa</b></td><td>Internacional</td><td>HDO</td><td>Taller de arte Mbyá</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Octubre</td><td><b>BIE-Cosmos Prize, Expo 2027 Yokohama</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Octubre</td><td><b>Atlassian</b></td><td>Internacional</td><td>Huésped + La Ronda + HDO</td><td>DxD: educación y cuidados con inteligencia artificial</td><td><span class="st st-wait">Esperando respuesta</span></td></tr></tbody></table></div>
+      <summary>Ver las 33 postulaciones</summary>
+      <div class="scroll"><table class="ptab"><thead><tr><th>Mes</th><th>Convocatoria</th><th>Tipo</th><th>Presenta</th><th>Proyecto</th><th>Estado</th></tr></thead><tbody><tr><td>Enero</td><td><b>The Keeling Curve Prize</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Enero</td><td><b>Embajada de Alemania - Microproyectos</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Enero</td><td><b>Iglesia Westfalia</b></td><td>Eclesial</td><td>HDO</td><td>Apoyos varios</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Enero</td><td><b>OGA OPM</b></td><td>Eclesial</td><td>HDO</td><td>Género</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Febrero</td><td><b>Fondo de Iniciativas Locales (Australia, Canadá y Nueva Zelanda)</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Febrero</td><td><b>FID</b></td><td>Internacional</td><td>HDO + SEDi</td><td>Crece Selva Misionera + SEDi (Perutí)</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Marzo</td><td><b>Templeton</b></td><td>Internacional</td><td>HDO</td><td>Comunidades de fe en un mundo polarizado</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Marzo</td><td><b>AJA Foundation</b></td><td>Internacional</td><td>HDO</td><td>Fortalecimiento Mbyá (agua)</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Marzo</td><td><b>GFCF</b></td><td>Internacional</td><td>HDO</td><td>Fortalecimiento Mbyá (17 comunidades)</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Abril</td><td><b>UNFPA</b></td><td>Internacional</td><td>HDO</td><td>ESI en Misiones</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Abril</td><td><b>BBVA Premio a la Biodiversidad</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Abril</td><td><b>ACT Alianza</b></td><td>Eclesial</td><td>HDO</td><td>Anfitrionaje del Fondo Regional</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Mayo</td><td><b>Renania</b></td><td>Eclesial</td><td>HDO</td><td>Fortalecimiento Mbyá</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Mayo</td><td><b>Embajada Suiza - Cámara de Comercio Suizo-Argentina</b></td><td>Internacional</td><td>HDO</td><td>Fortalecimiento Mbyá (premio)</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Mayo</td><td><b>Konfirmandengabe 2027</b></td><td>Eclesial</td><td>HDO</td><td>Crece Selva Misionera y fundación</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Mayo</td><td><b>OGA</b></td><td>Eclesial</td><td>HDO</td><td>Construcción Ruiz de Montoya</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Mayo</td><td><b>ContribYoute</b></td><td>Eclesial</td><td>HDO</td><td>Construcción (campaña de Navidad)</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Mayo</td><td><b>Baden</b></td><td>Eclesial</td><td>HDO</td><td>ASE</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>1.er semestre</td><td><b>Win Win Award</b></td><td>Internacional</td><td>HDO</td><td>Fortalecimiento Mbyá</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>1.er semestre</td><td><b>Consorcio ACT Alianza</b></td><td>Eclesial</td><td>Miembros de ACT Alianza</td><td>Fortalecimiento institucional y programático</td><td><span class="st st-ok">Aprobada</span></td></tr><tr><td>Junio</td><td><b>Terra Global Capital</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Junio</td><td><b>BBVA</b></td><td>Internacional</td><td>HDO</td><td>Fortalecimiento Mbyá (taller de arte)</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Julio</td><td><b>Earthna Prize</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Agosto</td><td><b>Grupo San Cristóbal</b></td><td>Internacional</td><td>HDO</td><td>Fortalecimiento Mbyá (taller de arte)</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Agosto</td><td><b>Two For The Trails</b></td><td>Internacional</td><td>HDO</td><td>Corredor Verde y Ciclovía Crespo–Racedo</td><td><span class="st st-no">No aprobada</span></td></tr><tr><td>Septiembre</td><td><b>GEF</b></td><td>Internacional</td><td>JUM + HDO</td><td>Bosque Atlántico y Gran Chaco</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Septiembre</td><td><b>Equality Fund</b></td><td>Internacional</td><td>Grupo Feminista de Lima</td><td>Grupo Feminista de Lima</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Septiembre</td><td><b>Ernst von Siemens Music Foundation</b></td><td>Internacional</td><td>HDO</td><td>ASE</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Octubre</td><td><b>Embajada Checa</b></td><td>Internacional</td><td>HDO</td><td>Taller de arte Mbyá</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Octubre</td><td><b>BIE-Cosmos Prize, Expo 2027 Yokohama</b></td><td>Internacional</td><td>HDO</td><td>Crece Selva Misionera</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>Octubre</td><td><b>Atlassian</b></td><td>Internacional</td><td>Huésped + La Ronda + HDO</td><td>DxD: educación y cuidados con inteligencia artificial</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>2.º semestre</td><td><b>Global EbA Fund</b></td><td>Internacional</td><td>Red Trinacional (Guyra Paraguay)</td><td>Crece Selva Misionera en la Red Trinacional</td><td><span class="st st-wait">Esperando respuesta</span></td></tr><tr><td>2.º semestre</td><td><b>IERBA</b></td><td>Eclesial</td><td>HDO</td><td>Crece Selva Misionera y Centro Comunitario Juvenil Mbya</td><td><span class="st st-ok">Aprobada</span></td></tr></tbody></table></div>
     </details>
   </article>
 </section>
@@ -997,7 +1009,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <li>¿Qué actores priorizamos para los espacios de diálogo con donantes?</li>
     <li>¿Cuánto tiempo destinamos a postular y cuánto a sistematizar?</li>
     <li>¿Qué indicadores mínimos adopta toda la fundación?</li>
-    <li>¿Cómo comunicamos nuestro perfil de organización basada en la fe con enfoque de derechos y género?</li>
+    <li>¿Cómo nos acercamos a actores como los donantes que identificamos a través del Fondo Regional sin generar un conflicto con PPM, que es el actor intermediario? ¿Evaluamos llamados directos y/o apuntamos a generar cercanía con la validación de PPM?</li>
   </ol>
 </section>
 
@@ -1006,33 +1018,32 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
 <script>
-const COLS=["Funda","DC","PPCC","DxD (FEI)","REFO","ADO","MISUR","IRA","OGA/FDOS VS","Mbya","EMERGENCIA","GENERO"];
+const COLS=["Funda","DC","PPCC","DxD (FEI)","REFO","ADO","MISUR","IRA","OGA/FDOS VS","Mbya","Fdo Regional","EMERGENCIA","GENERO"];
 const ROWS=[
-["PPM",[0,0,0,0,50000,90000,0,0,0,67000,33333,20000]],
-["KHK",[0,0,33000,0,0,0,0,0,0,0,0,0]],
-["FLM",[0,0,0,25000,0,0,0,0,0,0,0,0]],
-["Westfalia",[25000,15000,8000,0,0,0,30000,0,5000,0,0,0]],
-["Renania",[35000,0,0,0,0,0,0,0,0,15000,0,0]],
-["OGA sueltos",[0,0,0,0,0,0,5000,0,0,0,0,0]],
-["OGA Catalogo",[0,6859,0,0,0,0,0,0,38141,0,0,0]],
-["OGA OPM",[0,0,0,0,0,0,0,0,0,15000,0,0]],
-["ContribYoute",[0,0,0,0,0,0,0,0,0,15000,0,0]],
-["SEDI",[0,0,0,0,0,0,0,0,0,0,0,3000]],
-["Baviera (MEW)",[0,0,0,0,0,0,15000,0,0,0,0,0]],
-["FAP",[0,0,0,0,0,0,0,10000,0,0,0,0]],
-["OPM Igl. Valdense",[0,0,0,0,0,0,0,10000,0,0,0,0]],
-["Ilaria",[0,0,0,0,0,0,0,0,0,0,0,0]],
-["Subsidios provincia",[0,0,0,0,0,0,22000,0,0,0,0,0]],
-["Donantes particulares + empresas",[0,0,0,0,2000,0,5000,0,0,0,0,0]],
-["Baden",[0,0,0,0,10000,0,18000,0,0,0,0,0]],
-["JWS",[0,0,0,0,0,0,5000,0,0,0,0,0]],
-["ZMO",[0,0,0,0,0,0,7500,0,0,15000,0,0]],
-["ELM",[0,0,0,0,0,0,33500,0,0,0,0,0]],
-["Ilmenau Arnstadt",[0,0,0,0,0,0,4000,0,0,0,0,0]],
-["Iglesia Württemberg",[0,0,25000,0,0,0,0,0,0,0,0,0]],
-["Evangelischer Kirchenkreis Recklinghausen",[0,0,0,0,0,0,0,0,0,0,0,0]],
-["ACT",[86000,0,0,0,0,0,0,0,0,0,0,0]],
-["Campaña/Otra fuente",[0,0,0,0,5000,0,1600,0,4400,0,0,0]]
+["PPM",[0,0,33000,0,50000,90000,0,0,0,67000,0,33333,20000]],
+["FLM",[0,0,0,25000,0,0,0,0,0,0,0,0,0]],
+["Westfalia",[25000,15000,8000,0,0,0,30000,0,5000,0,0,0,0]],
+["Westfalia adicionales campaña",[0,0,0,0,35000,0,0,0,0,0,0,0,0]],
+["Renania",[45000,0,0,0,0,0,0,0,0,15000,0,0,0]],
+["OGA sueltos",[0,0,0,0,0,0,5000,0,0,0,0,0,0]],
+["OGA Catalogo",[0,6859,0,0,0,0,0,0,38141,0,0,0,0]],
+["OGA Construcción",[0,0,0,0,0,0,0,0,0,15000,0,0,0]],
+["ContribYoute",[0,0,0,0,0,0,0,0,0,15000,0,0,0]],
+["SEDI",[0,0,0,0,0,0,0,0,0,0,0,0,3000]],
+["Baviera (MEW)",[0,0,0,0,0,0,15000,0,0,0,0,0,0]],
+["FAP",[0,0,0,0,0,0,0,10000,0,0,0,0,0]],
+["OPM Igl. Valdense",[0,0,0,0,0,0,0,10000,0,0,0,0,0]],
+["Subsidios provincia",[0,0,0,0,0,0,22000,0,0,0,0,0,0]],
+["Donantes particulares + empresas",[0,0,0,0,2000,0,5000,0,0,0,0,0,0]],
+["Baden",[0,0,0,0,10000,0,18000,0,0,0,0,0,0]],
+["JWS",[0,0,0,0,0,0,5000,0,0,0,0,0,0]],
+["ZMO",[0,0,0,0,0,0,15000,0,0,15000,0,0,0]],
+["ELM",[0,0,0,0,0,0,33500,0,4000,0,0,0,0]],
+["Ilmenau Arnstadt",[0,0,0,0,0,0,6000,0,0,0,0,0,0]],
+["Iglesia Württemberg",[0,0,25000,0,0,0,0,0,0,0,0,0,0]],
+["ACT",[36000,0,0,0,0,0,0,0,0,0,187273,0,0]],
+["Campaña/Otra fuente",[0,0,0,0,0,0,1714,0,4286,0,0,0,0]],
+["IERBA",[0,0,0,0,27500,0,0,0,0,27500,0,0,0]]
 ];
 const LOCAL=["Subsidios provincia","Donantes particulares + empresas","Campaña/Otra fuente"];
 const tot=r=>r[1].reduce((a,b)=>a+b,0);
@@ -1048,7 +1059,7 @@ const DUR=RM?0:650;
 const ORDER=["sin","verde","naranja","rojo"];
 const LBL={sin:"Sin clasificar",verde:"Verde",naranja:"Naranja",rojo:"Rojo"};
 const CV={verde:"var(--ok)",naranja:"var(--warn)",rojo:"var(--bad)",sin:"var(--none)"};
-let state={"ACT": "verde", "Baden": "verde", "Baviera (MEW)": "verde", "Campaña/Otra fuente": "naranja", "ContribYoute": "naranja", "Donantes particulares + empresas": "naranja", "ELM": "verde", "Evangelischer Kirchenkreis Recklinghausen": "rojo", "FAP": "naranja", "FLM": "naranja", "Iglesia Württemberg": "verde", "Ilaria": "rojo", "Ilmenau Arnstadt": "naranja", "JWS": "naranja", "KHK": "rojo", "OGA Catalogo": "verde", "OGA OPM": "rojo", "OGA sueltos": "naranja", "OPM Igl. Valdense": "naranja", "PPM": "naranja", "Renania": "rojo", "SEDI": "rojo", "Subsidios provincia": "verde", "Westfalia": "verde", "ZMO": "naranja"};
+let state={"ACT": "verde", "Baden": "verde", "Baviera (MEW)": "verde", "Campaña/Otra fuente": "naranja", "ContribYoute": "naranja", "Donantes particulares + empresas": "naranja", "ELM": "verde", "FAP": "naranja", "FLM": "naranja", "Iglesia Württemberg": "verde", "Ilmenau Arnstadt": "naranja", "JWS": "naranja", "OGA Catalogo": "verde", "OGA Construcción": "rojo", "OGA sueltos": "naranja", "OPM Igl. Valdense": "naranja", "PPM": "naranja", "Renania": "rojo", "SEDI": "rojo", "Subsidios provincia": "verde", "Westfalia": "verde", "ZMO": "naranja"};
 try{const s=JSON.parse(localStorage.getItem("hdo-semaforo")||"null");if(s&&typeof s==="object")state=s;}catch(e){}
 let cut=30;
 try{const c=parseInt(localStorage.getItem("hdo-cut"),10);if(!isNaN(c))cut=c;}catch(e){}
@@ -1065,6 +1076,7 @@ const top2=(tot(sorted[0])+tot(sorted[1]))/TOTAL;
 const single=COLS.filter((_,i)=>ROWS.filter(r=>r[1][i]>0).length===1);
 const localSum=LOCAL.reduce((a,n)=>a+tot(ROWS.find(r=>r[0]===n)),0);
 
+/* portada */
 /* KPIs */
 $("kpis").innerHTML=[
  [pct(top2),"Peso de "+sorted[0][0]+" y "+sorted[1][0],top2],
@@ -1111,10 +1123,10 @@ function renderPack(){
    g.on("click",(ev,d)=>cycle(d.data.name)).on("keydown",(ev,d)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();cycle(d.data.name);}});
    return g;
  });
- sel.attr("class",d=>"leaf s-"+st(d.data.name)).attr("aria-label",d=>`${d.data.name}, ${eur(d.value)}, ${LBL[st(d.data.name)]}. Cambiar clasificación`);
- sel.select("title").text(d=>`${d.data.name}: ${eur(d.value)} (${pct(d.value/TOTAL)}) · ${LBL[st(d.data.name)]}`);
+ sel.attr("class",d=>"leaf s-"+st(d.data.name)).attr("aria-label",d=>`${d.data.name}, ${pct(d.value/TOTAL)} del total, ${LBL[st(d.data.name)]}. Cambiar clasificación`);
+ sel.select("title").text(d=>`${d.data.name}: ${pct(d.value/TOTAL)} del total · ${LBL[st(d.data.name)]}`);
  sel.select("text.ln").text(d=>d.r>16?shortName(d.data.name,d.r):"").attr("font-size",d=>d.r>60?15:d.r>34?13:11).attr("dy",d=>d.r>30?"-0.1em":"0.35em");
- sel.select("text.la").text(d=>d.r>30?k(d.value):"").attr("font-size",d=>d.r>60?14:12).attr("dy","1.15em").attr("opacity",.9);
+ sel.select("text.la").text(d=>d.r>22?pct(d.value/TOTAL):"").attr("font-size",d=>d.r>60?14:12).attr("dy","1.15em").attr("opacity",.9);
  sel.transition().duration(DUR).attr("transform",d=>`translate(${d.x},${d.y})`).select("circle").attr("r",d=>d.r);
 }
 
@@ -1147,7 +1159,7 @@ let LINKS,NODES;
  sk.append("text").attr("class","skhead big").attr("x",SW-252).attr("y",18).text("LÍNEAS DE TRABAJO");
  const res=g({nodes,links});NODES=res.nodes;
  LINKS=sk.append("g").selectAll("path").data(res.links).join("path").attr("d",d3.sankeyLinkHorizontal()).attr("stroke-width",d=>Math.max(1,d.width));
- LINKS.append("title").text(d=>`${d.source.id} → ${d.target.id}: ${eur(d.value)}`);
+ LINKS.append("title").text(d=>`${d.source.id} → ${d.target.id}: ${pct(d.value/TOTAL)} del total`);
  const nd=sk.append("g").selectAll("g").data(NODES).join("g").attr("class",d=>"nd "+d.kind);
  NODES.forEach(d=>{if(d.kind==="line"){d.x1=d.x0+22;}else{d.x0=d.x1-8;}});
  LINKS.attr("d",d3.sankeyLinkHorizontal());
@@ -1155,9 +1167,8 @@ let LINKS,NODES;
  const tx=nd.append("text").attr("y",d=>(d.y0+d.y1)/2).attr("dy","0.35em")
    .attr("x",d=>d.kind==="src"?d.x0-8:d.x1+8).attr("text-anchor",d=>d.kind==="src"?"end":"start");
  tx.append("tspan").text(d=>(d.kind==="src"&&d.id.length>22?d.id.slice(0,21)+"…":d.id)+" ");
- nd.append("title").text(d=>`${d.id}: ${eur(d.value)}`);
- tx.append("tspan").attr("class","a").text(d=>k(d.value));
- tx.filter(d=>d.kind==="line").append("tspan").attr("class","p").text(d=>" · "+pct(d.value/TOTAL));
+ nd.append("title").text(d=>`${d.id}: ${pct(d.value/TOTAL)} del total`);
+ tx.append("tspan").attr("class","a").text(d=>pct(d.value/TOTAL));
  nd.on("mouseenter",(ev,d)=>{sk.classed("focus",true);LINKS.classed("on",l=>l.source===d||l.target===d);})
    .on("mouseleave",()=>{sk.classed("focus",false);LINKS.classed("on",false);});
  nd.filter(d=>d.kind==="src").attr("tabindex",0).attr("role","button").attr("aria-label",d=>`${d.id}: cambiar color del semáforo`)
@@ -1171,9 +1182,9 @@ function colorSankey(){
 
 /* tabla */
 (function(){
- let h="<thead><tr><th class='donor'>Fuente</th>"+COLS.map(c=>`<th>${c}</th>`).join("")+"<th>Total</th></tr></thead><tbody>";
- sorted.forEach(r=>{h+=`<tr><td class="donor">${r[0]}</td>`+r[1].map(v=>`<td>${v?v.toLocaleString("es-AR"):""}</td>`).join("")+`<td><b>${tot(r).toLocaleString("es-AR")}</b></td></tr>`;});
- h+="<tr><td class='donor'>Total</td>"+colTot.map(v=>`<td><b>${v.toLocaleString("es-AR")}</b></td>`).join("")+`<td><b>${TOTAL.toLocaleString("es-AR")}</b></td></tr></tbody>`;
+ let h="<thead><tr><th class='donor'>Fuente</th>"+COLS.map(c=>`<th>${c}</th>`).join("")+"<th>Total €</th><th>% del total</th></tr></thead><tbody>";
+ sorted.forEach(r=>{h+=`<tr><td class="donor">${r[0]}</td>`+r[1].map(v=>`<td>${v?v.toLocaleString("es-AR"):""}</td>`).join("")+`<td><b>${tot(r).toLocaleString("es-AR")}</b></td><td>${tot(r)?pct(tot(r)/TOTAL):""}</td></tr>`;});
+ h+="<tr><td class='donor'>Total</td>"+colTot.map(v=>`<td><b>${v.toLocaleString("es-AR")}</b></td>`).join("")+`<td><b>${Math.round(TOTAL).toLocaleString("es-AR")}</b></td><td><b>100%</b></td></tr></tbody>`;
  $("mx").innerHTML=h;
 })();
 
@@ -1184,8 +1195,8 @@ function renderLines(){
  $("lines").innerHTML=order.map(i=>{
   const parts=ROWS.filter(r=>r[1][i]>0).sort((a,b)=>b[1][i]-a[1][i]);
   const n=parts.length;
-  const segs=parts.map(r=>`<div title="${r[0]}: ${eur(r[1][i])} (${LBL[st(r[0])]})" style="flex:${r[1][i]};background:${CV[st(r[0])]}"></div>`).join("");
-  return `<div class="lrow"><div class="lab">${COLS[i]}<small>${n} fuente${n>1?"s":""}${n===1?'<span class="flag">única</span>':""}</small></div><div style="min-width:0"><div class="lbar" style="width:${(colTot[i]/mx*100).toFixed(1)}%">${segs}</div></div><div class="amt">${eur(colTot[i])}</div></div>`;
+  const segs=parts.map(r=>`<div title="${r[0]}: ${pct(r[1][i]/colTot[i])} de esta línea (${LBL[st(r[0])]})" style="flex:${r[1][i]};background:${CV[st(r[0])]}"></div>`).join("");
+  return `<div class="lrow"><div class="lab">${COLS[i]}<small>${n} fuente${n>1?"s":""}${n===1?'<span class="flag">única</span>':""}</small></div><div style="min-width:0"><div class="lbar" style="width:${(colTot[i]/mx*100).toFixed(1)}%">${segs}</div></div><div class="amt">${pct(colTot[i]/TOTAL)}</div></div>`;
  }).join("");
 }
 
@@ -1198,9 +1209,9 @@ function renderLines(){
 
 /* barras donantes */
 (function(){
- const d=[["2022",19],["2023",20],["2024",37],["2025",53],["2026*",47]];
+ const d=[["2022",16],["2023",18],["2024",36],["2025",50],["2026",46]];
  const bw=40,gap=18,H=110,m=60;let s="";
- d.forEach(([y,v],i)=>{const h=v/m*H,x=14+i*(bw+gap);s+=`<rect class="${i===4?"part":""}" x="${x}" y="${120-h}" width="${bw}" height="${h}" rx="3"/><text class="v" x="${x+bw/2}" y="${114-h}" text-anchor="middle">${v}</text><text x="${x+bw/2}" y="138" text-anchor="middle">${y}</text>`;});
+ d.forEach(([y,v],i)=>{const h=v/m*H,x=14+i*(bw+gap);s+=`<rect class="" x="${x}" y="${120-h}" width="${bw}" height="${h}" rx="3"/><text class="v" x="${x+bw/2}" y="${114-h}" text-anchor="middle">${v}</text><text x="${x+bw/2}" y="138" text-anchor="middle">${y}</text>`;});
  $("bars").innerHTML=s;
 })();
 
@@ -1389,7 +1400,7 @@ const RISKS=[
  {t:"Recortes en socios técnicos públicos",p:2,i:1,d:"Los recortes en INTA y CONICET reducen apoyo técnico y evidencia para los proyectos ambientales.",m:"Sumar universidades y redes como socios técnicos y documentar resultados propios."},
  {t:"Inflación y tipo de cambio",p:3,i:2,d:"Los aportes en euros pierden o ganan valor real según el contexto argentino.",m:"Presupuestar con márgenes, revisar trimestralmente y evitar metas fijas en pesos a largo plazo."},
  {t:"Mercado de carbono exigente",p:2,i:1,d:"El mercado voluntario compra por calidad: exige certificación, calificación y monitoreo que hoy no son rentables para HdO.",m:"Seguir las novedades sin invertir mucho tiempo y presentar Crece Selva como restauración, biodiversidad y medios de vida."},
- {t:"Baja tasa de aprobación en fondos internacionales",p:3,i:1,d:"En 2026, de las 10 postulaciones internacionales ya resueltas se aprobaron 2.",m:"Reutilizar contenidos, repartir la formulación con los socios y elegir pocas convocatorias con buen encaje."},
+ {t:"Baja tasa de aprobación en fondos internacionales",p:3,i:1,d:"En 2026, de las 13 postulaciones internacionales ya resueltas se aprobaron 2.",m:"Reutilizar contenidos, repartir la formulación con los socios y elegir pocas convocatorias con buen encaje."},
  {t:"Poco tiempo para sistematizar",p:2,i:2,d:"Sin información ordenada de los territorios, cada postulación y rendición empieza de cero.",m:"Reservar tiempo para sistematizar y armar un banco de indicadores, historias y fotos."},
  {t:"Cuellos de botella técnicos y de equipo",p:2,i:2,d:"Tareas frenadas por dependencias técnicas, como el envío del mail a ex voluntaries.",m:"Responsables y plazos claros para cada paso técnico."},
  {t:"Menos apoyo a la agenda de derechos",p:3,i:2,d:"Se pierde incentivo y atractivo para apoyar agendas progresistas de derechos y género, en gobiernos y en parte del sector privado.",m:"Nombrar resultados concretos (medios de vida, agua, educación, cuidado de la creación) y sostener alianzas con fondos feministas y de derechos."},
@@ -1411,7 +1422,7 @@ $("rmatrix").addEventListener("click",e=>{const b=e.target.closest(".rchip");if(
 renderRisks();
 renderOrbit();
 
-const ACTORS_SEED=[{"creado": 1793718000001, "crit": {"agenda": true, "conjunto": true, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "ACT Alianza", "nota": "HdO es miembro; financia Fondo Regional y fortalecimiento institucional.", "tipo": "eclesial", "id": "act-alianza"}, {"creado": 1793718000008, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Desarrollo comunitario", "nombre": "Baden", "nota": "", "tipo": "eclesial", "id": "baden"}, {"creado": 1793718000007, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Desarrollo comunitario", "nombre": "Baviera (MEW)", "nota": "", "tipo": "eclesial", "id": "baviera-mew"}, {"creado": 1793718000032, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": true, "referente": false}, "eje": "Desarrollo comunitario", "nombre": "Breaders", "nota": "Donación en especie a nivel comunitario.", "tipo": "empresas", "id": "breaders"}, {"creado": 1793718000040, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": false, "referente": false}, "eje": "Pueblos originarios", "nombre": "Cámara de Comercio Suizo-Argentina", "nota": "Premio aprobado en 2026 para Fortalecimiento Mbyá, junto a la Embajada de Suiza.", "tipo": "empresas", "id": "camara-de-comercio-suizo-argentina"}, {"creado": 1793718000037, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": true, "referente": true}, "eje": "Diaconía", "nombre": "Congregaciones de la IERP", "nota": "Público interno de las campañas.", "tipo": "comunidad", "id": "congregaciones-de-la-ierp"}, {"creado": 1793718000039, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": true, "referente": false}, "eje": "Varios", "nombre": "Donantes externos", "nota": "47 donantes mensuales.", "tipo": "comunidad", "id": "donantes-individuales"}, {"creado": 1793718000030, "crit": {"agenda": false, "conjunto": true, "conoce": false, "financia": true, "referente": true}, "eje": "Medio ambiente", "nombre": "Ecohouse", "nota": "Plantación con Terminales Río de la Plata.", "tipo": "empresas", "id": "ecohouse"}, {"creado": 1793718000028, "crit": {"agenda": false, "conjunto": false, "conoce": true, "financia": true, "referente": true}, "eje": "Medio ambiente", "nombre": "El Mueble", "nota": "Aporte mensual a Crece Selva.", "tipo": "empresas", "id": "el-mueble"}, {"creado": 1793718000011, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Desarrollo comunitario", "nombre": "ELM", "nota": "", "tipo": "eclesial", "id": "elm"}, {"creado": 1793718000020, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": false, "referente": true}, "eje": "Medio ambiente", "nombre": "Embajada de Alemania", "nota": "Microproyecto Crece Selva en lista de espera.", "tipo": "internacional", "id": "embajada-de-alemania"}, {"creado": 1793718000038, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": false, "referente": false}, "eje": "Varios", "nombre": "Ex voluntaries de la IERP", "nota": "742 contactos; mail y formulario listos, envío bloqueado por configuración. Tasa de respuesta esperada baja.", "tipo": "comunidad", "id": "ex-voluntaries-de-la-ierp"}, {"creado": 1793718000014, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "FAP", "nota": "", "tipo": "eclesial", "id": "fap"}, {"creado": 1793718000034, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": true, "referente": false}, "eje": "Desarrollo comunitario", "nombre": "Farmacia Bambú", "nota": "Donación en especie a nivel comunitario.", "tipo": "empresas", "id": "farmacia-bambu"}, {"creado": 1793718000002, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "Federación Luterana Mundial (FLM)", "nota": "Acompaña el trabajo Mbyá desde 2004.", "tipo": "eclesial", "id": "federacion-luterana-mundial-flm"}, {"creado": 1793718000027, "crit": {"agenda": true, "conjunto": true, "conoce": false, "financia": false, "referente": true}, "eje": "Educación e inclusión", "nombre": "Fundación Huésped", "nota": "Postulación conjunta a Atlassian con La Ronda (2026): educación y cuidados con inteligencia artificial.", "tipo": "consorcio", "id": "fundacion-huesped"}, {"creado": 1793718000035, "crit": {"agenda": false, "conjunto": false, "conoce": true, "financia": true, "referente": false}, "eje": "Medio ambiente", "nombre": "Gobierno de Misiones", "nota": "Subsidios provinciales 2027.", "tipo": "publico", "id": "gobierno-de-misiones"}, {"creado": 1793718000033, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": true, "referente": false}, "eje": "Desarrollo comunitario", "nombre": "Granix", "nota": "Donación en especie a nivel comunitario.", "tipo": "empresas", "id": "granix"}, {"creado": 1793718000026, "crit": {"agenda": true, "conjunto": true, "conoce": true, "financia": false, "referente": true}, "eje": "Género", "nombre": "Grupo Feminista de Lima", "nota": "Postulación al Equality Fund (2026). Consorcios regionales en género.", "tipo": "consorcio", "id": "grupo-feminista-de-lima"}, {"creado": 1793718000004, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "Iglesia de Renania", "nota": "", "tipo": "eclesial", "id": "iglesia-de-renania"}, {"creado": 1793718000003, "crit": {"agenda": true, "conjunto": true, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "Iglesia de Westfalia", "nota": "Campaña binacional Schritte, die Wurzeln schlagen: evalúa donar entre €35.000 y €75.000 en el segundo semestre (estimación prudente €35.000).", "tipo": "eclesial", "id": "iglesia-de-westfalia"}, {"creado": 1793718000009, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Medio ambiente", "nombre": "Iglesia Württemberg", "nota": "", "tipo": "eclesial", "id": "iglesia-wurttemberg"}, {"creado": 1793718000006, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Pueblos originarios", "nombre": "ContribYoute", "nota": "Aprobado 2026: construcción en Ruiz de Montoya.", "tipo": "eclesial", "id": "iglesias-de-alemania"}, {"creado": 1793718000013, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Desarrollo comunitario", "nombre": "Ilmenau Arnstadt", "nota": "", "tipo": "eclesial", "id": "ilmenau-arnstadt"}, {"creado": 1793718000036, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": false, "referente": false}, "eje": "Medio ambiente", "nombre": "Instituto Nacional de la Yerba Mate (INYM)", "nota": "Socio en agroforestería con yerba mate.", "tipo": "publico", "id": "instituto-nacional-de-la-yerba-mate-inym"}, {"creado": 1793718000023, "crit": {"agenda": true, "conjunto": true, "conoce": false, "financia": false, "referente": true}, "eje": "Medio ambiente", "nombre": "Junta Unida de Misiones (JUM)", "nota": "Socia en la propuesta al GEF.", "tipo": "consorcio", "id": "junta-unida-de-misiones-jum"}, {"creado": 1793718000012, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Desarrollo comunitario", "nombre": "JWS", "nota": "", "tipo": "eclesial", "id": "jws"}, {"creado": 1793718000041, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "KHK", "nota": "Deja de financiar: discontinúa su aporte. Estrategia de cierre cuidado y pedido de presentación a otros donantes.", "tipo": "eclesial", "id": "khk"}, {"creado": 1793718000025, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": false, "referente": true}, "eje": "Género", "nombre": "Kuña Poty", "nota": "Aliada en género.", "tipo": "consorcio", "id": "kuna-poty"}, {"creado": 1793718000005, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Diaconía", "nombre": "OGA (Gustav-Adolf-Werk)", "nota": "Catálogo, OPM y aportes sueltos.", "tipo": "eclesial", "id": "oga-gustav-adolf-werk"}, {"creado": 1793718000015, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "OPM Iglesia Valdense", "nota": "", "tipo": "eclesial", "id": "opm-iglesia-valdense"}, {"creado": 1793718000029, "crit": {"agenda": false, "conjunto": true, "conoce": false, "financia": true, "referente": true}, "eje": "Medio ambiente", "nombre": "Plantarse", "nota": "1.000 árboles.", "tipo": "empresas", "id": "plantarse"}, {"creado": 1793718000000, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "Pan para el Mundo (PPM)", "nota": "Principal fuente 2027; convenio Crece Selva 2025–2029.", "tipo": "eclesial", "id": "ppm-khk-pan-para-el-mundo"}, {"creado": 1793718000022, "crit": {"agenda": true, "conjunto": true, "conoce": true, "financia": false, "referente": true}, "eje": "Medio ambiente", "nombre": "Red Trinacional de Restauración del Bosque Atlántico", "nota": "Prioridad: presentaciones colectivas para Crece Selva.", "tipo": "consorcio", "id": "red-trinacional-de-restauracion-del-bosque-atlantico"}, {"creado": 1793718000024, "crit": {"agenda": true, "conjunto": true, "conoce": false, "financia": true, "referente": true}, "eje": "Género", "nombre": "SEDi", "nota": "Género y yerba mate en Perutí.", "tipo": "consorcio", "id": "sedi"}, {"creado": 1793718000016, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": true, "referente": true}, "eje": "Género", "nombre": "UNFPA", "nota": "Aprobado 2026: ESI en Misiones.", "tipo": "internacional", "id": "unfpa"}, {"creado": 1793718000010, "crit": {"agenda": true, "conjunto": true, "conoce": true, "financia": false, "referente": true}, "eje": "Varios", "nombre": "ZMO", "nota": "", "tipo": "eclesial", "id": "zmo"}];
+const ACTORS_SEED=[{"creado": 1793718000001, "crit": {"agenda": true, "conjunto": true, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "ACT Alianza", "nota": "HdO es miembro; financia Fondo Regional y fortalecimiento institucional.", "tipo": "eclesial", "id": "act-alianza"}, {"creado": 1793718000008, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Desarrollo comunitario", "nombre": "Baden", "nota": "", "tipo": "eclesial", "id": "baden"}, {"creado": 1793718000007, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Desarrollo comunitario", "nombre": "Baviera (MEW)", "nota": "", "tipo": "eclesial", "id": "baviera-mew"}, {"creado": 1793718000032, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": true, "referente": false}, "eje": "Desarrollo comunitario", "nombre": "Breaders", "nota": "Donación en especie a nivel comunitario.", "tipo": "empresas", "id": "breaders"}, {"creado": 1793718000040, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": false, "referente": false}, "eje": "Pueblos originarios", "nombre": "Cámara de Comercio Suizo-Argentina", "nota": "Premio aprobado en 2026 para Fortalecimiento Mbyá, junto a la Embajada de Suiza.", "tipo": "empresas", "id": "camara-de-comercio-suizo-argentina"}, {"creado": 1793718000037, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": true, "referente": true}, "eje": "Diaconía", "nombre": "Congregaciones de la IERP", "nota": "Público interno de las campañas.", "tipo": "comunidad", "id": "congregaciones-de-la-ierp"}, {"creado": 1793718000039, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": true, "referente": false}, "eje": "Varios", "nombre": "Donantes externos", "nota": "47 donantes mensuales.", "tipo": "comunidad", "id": "donantes-individuales"}, {"creado": 1793718000030, "crit": {"agenda": false, "conjunto": true, "conoce": false, "financia": true, "referente": true}, "eje": "Medio ambiente", "nombre": "Ecohouse", "nota": "Plantación con Terminales Río de la Plata.", "tipo": "empresas", "id": "ecohouse"}, {"creado": 1793718000028, "crit": {"agenda": false, "conjunto": false, "conoce": true, "financia": true, "referente": true}, "eje": "Medio ambiente", "nombre": "El Mueble", "nota": "Aporte mensual a Crece Selva.", "tipo": "empresas", "id": "el-mueble"}, {"creado": 1793718000011, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Desarrollo comunitario", "nombre": "ELM", "nota": "", "tipo": "eclesial", "id": "elm"}, {"creado": 1793718000020, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": false, "referente": true}, "eje": "Medio ambiente", "nombre": "Embajada de Alemania", "nota": "Microproyecto Crece Selva en lista de espera.", "tipo": "internacional", "id": "embajada-de-alemania"}, {"creado": 1793718000038, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": false, "referente": false}, "eje": "Varios", "nombre": "Ex voluntaries de la IERP", "nota": "742 contactos; mail y formulario listos, envío bloqueado por configuración. Tasa de respuesta esperada baja.", "tipo": "comunidad", "id": "ex-voluntaries-de-la-ierp"}, {"creado": 1793718000014, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "FAP", "nota": "", "tipo": "eclesial", "id": "fap"}, {"creado": 1793718000034, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": true, "referente": false}, "eje": "Desarrollo comunitario", "nombre": "Farmacia Bambú", "nota": "Donación en especie a nivel comunitario.", "tipo": "empresas", "id": "farmacia-bambu"}, {"creado": 1793718000002, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "Federación Luterana Mundial (FLM)", "nota": "Acompaña el trabajo Mbyá desde 2004.", "tipo": "eclesial", "id": "federacion-luterana-mundial-flm"}, {"creado": 1793718000027, "crit": {"agenda": true, "conjunto": true, "conoce": false, "financia": false, "referente": true}, "eje": "Educación e inclusión", "nombre": "Fundación Huésped", "nota": "Postulación conjunta a Atlassian con La Ronda (2026): educación y cuidados con inteligencia artificial.", "tipo": "consorcio", "id": "fundacion-huesped"}, {"creado": 1793718000035, "crit": {"agenda": false, "conjunto": false, "conoce": true, "financia": true, "referente": false}, "eje": "Medio ambiente", "nombre": "Gobierno de Misiones", "nota": "Subsidios provinciales 2027.", "tipo": "publico", "id": "gobierno-de-misiones"}, {"creado": 1793718000033, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": true, "referente": false}, "eje": "Desarrollo comunitario", "nombre": "Granix", "nota": "Donación en especie a nivel comunitario.", "tipo": "empresas", "id": "granix"}, {"creado": 1793718000026, "crit": {"agenda": true, "conjunto": true, "conoce": true, "financia": false, "referente": true}, "eje": "Género", "nombre": "Grupo Feminista de Lima", "nota": "Postulación al Equality Fund (2026). Consorcios regionales en género.", "tipo": "consorcio", "id": "grupo-feminista-de-lima"}, {"creado": 1793718000004, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "Iglesia de Renania", "nota": "", "tipo": "eclesial", "id": "iglesia-de-renania"}, {"creado": 1793718000003, "crit": {"agenda": true, "conjunto": true, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "Iglesia de Westfalia", "nota": "Campaña binacional Schritte, die Wurzeln schlagen: evalúa donar entre €35.000 y €75.000 en el segundo semestre (estimación prudente €35.000).", "tipo": "eclesial", "id": "iglesia-de-westfalia"}, {"creado": 1793718000009, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Medio ambiente", "nombre": "Iglesia Württemberg", "nota": "", "tipo": "eclesial", "id": "iglesia-wurttemberg"}, {"creado": 1793718000006, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Pueblos originarios", "nombre": "ContribYoute", "nota": "Aprobado 2026: construcción en Ruiz de Montoya.", "tipo": "eclesial", "id": "iglesias-de-alemania"}, {"creado": 1793718000013, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Desarrollo comunitario", "nombre": "Ilmenau Arnstadt", "nota": "", "tipo": "eclesial", "id": "ilmenau-arnstadt"}, {"creado": 1793718000036, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": false, "referente": false}, "eje": "Medio ambiente", "nombre": "Instituto Nacional de la Yerba Mate (INYM)", "nota": "Socio en agroforestería con yerba mate.", "tipo": "publico", "id": "instituto-nacional-de-la-yerba-mate-inym"}, {"creado": 1793718000023, "crit": {"agenda": true, "conjunto": true, "conoce": false, "financia": false, "referente": true}, "eje": "Medio ambiente", "nombre": "Junta Unida de Misiones (JUM)", "nota": "Socia en la propuesta al GEF.", "tipo": "consorcio", "id": "junta-unida-de-misiones-jum"}, {"creado": 1793718000012, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Desarrollo comunitario", "nombre": "JWS", "nota": "", "tipo": "eclesial", "id": "jws"}, {"creado": 1793718000041, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "KHK", "nota": "Deja de financiar: discontinúa su aporte. Estrategia de cierre cuidado y pedido de presentación a otros donantes.", "tipo": "eclesial", "id": "khk"}, {"creado": 1793718000025, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": false, "referente": true}, "eje": "Género", "nombre": "Kuña Poty", "nota": "Aliada en género.", "tipo": "consorcio", "id": "kuna-poty"}, {"creado": 1793718000005, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Diaconía", "nombre": "OGA (Gustav-Adolf-Werk)", "nota": "Catálogo, OPM y aportes sueltos.", "tipo": "eclesial", "id": "oga-gustav-adolf-werk"}, {"creado": 1793718000015, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "OPM Iglesia Valdense", "nota": "", "tipo": "eclesial", "id": "opm-iglesia-valdense"}, {"creado": 1793718000029, "crit": {"agenda": false, "conjunto": true, "conoce": false, "financia": true, "referente": true}, "eje": "Medio ambiente", "nombre": "Plantarse", "nota": "1.000 árboles.", "tipo": "empresas", "id": "plantarse"}, {"creado": 1793718000000, "crit": {"agenda": true, "conjunto": false, "conoce": false, "financia": true, "referente": true}, "eje": "Varios", "nombre": "Pan para el Mundo (PPM)", "nota": "Principal fuente 2027; convenio Crece Selva 2025–2029.", "tipo": "eclesial", "id": "ppm-khk-pan-para-el-mundo"}, {"creado": 1793718000022, "crit": {"agenda": true, "conjunto": true, "conoce": true, "financia": false, "referente": true}, "eje": "Medio ambiente", "nombre": "Red Trinacional de Restauración del Bosque Atlántico", "nota": "Prioridad: presentaciones colectivas para Crece Selva.", "tipo": "consorcio", "id": "red-trinacional-de-restauracion-del-bosque-atlantico"}, {"creado": 1793718000024, "crit": {"agenda": true, "conjunto": true, "conoce": false, "financia": true, "referente": true}, "eje": "Género", "nombre": "SEDi", "nota": "Género y yerba mate en Perutí.", "tipo": "consorcio", "id": "sedi"}, {"creado": 1793718000016, "crit": {"agenda": true, "conjunto": false, "conoce": true, "financia": true, "referente": true}, "eje": "Género", "nombre": "UNFPA", "nota": "Aprobado 2026: ESI en Misiones.", "tipo": "internacional", "id": "unfpa"}, {"creado": 1793718000010, "crit": {"agenda": true, "conjunto": true, "conoce": true, "financia": false, "referente": true}, "eje": "Varios", "nombre": "ZMO", "nota": "", "tipo": "eclesial", "id": "zmo"}, {"creado": 1796429000001, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": false, "referente": false}, "eje": "Varios", "nombre": "WACC", "nota": "Asociación Mundial para la Comunicación Cristiana (Canadá)", "tipo": "eclesial", "id": "wacc"}, {"creado": 1796429000002, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": false, "referente": false}, "eje": "Desarrollo comunitario", "nombre": "Alongside Hope", "nota": "Iglesia Anglicana de Canadá", "tipo": "eclesial", "id": "alongside-hope"}, {"creado": 1796429000003, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": false, "referente": false}, "eje": "Desarrollo comunitario", "nombre": "Presbyterian World Service & Development", "nota": "Iglesia Presbiteriana de Canadá", "tipo": "eclesial", "id": "pwsd"}, {"creado": 1796429000004, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": false, "referente": false}, "eje": "Varios", "nombre": "United Church of Canada", "nota": "Canadá", "tipo": "eclesial", "id": "united-church-canada"}, {"creado": 1796429000005, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": false, "referente": false}, "eje": "Diaconía", "nombre": "Presbyterian Disaster Assistance (PDA)", "nota": "Iglesia Presbiteriana de EE. UU.; emergencias", "tipo": "eclesial", "id": "pda"}, {"creado": 1796429000006, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": false, "referente": false}, "eje": "Varios", "nombre": "United Church of Christ", "nota": "EE. UU.", "tipo": "eclesial", "id": "ucc"}, {"creado": 1796429000007, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": false, "referente": false}, "eje": "Diaconía", "nombre": "Week of Compassion", "nota": "Iglesia Cristiana (Discípulos de Cristo), EE. UU.; emergencias y desarrollo", "tipo": "eclesial", "id": "week-of-compassion"}, {"creado": 1796429000008, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": false, "referente": false}, "eje": "Desarrollo comunitario", "nombre": "CWS", "nota": "Church World Service, EE. UU.", "tipo": "eclesial", "id": "cws"}, {"creado": 1796429000009, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": false, "referente": false}, "eje": "Varios", "nombre": "ELCA", "nota": "Iglesia Evangélica Luterana en América, EE. UU.", "tipo": "eclesial", "id": "elca"}, {"creado": 1796429000010, "crit": {"agenda": false, "conjunto": false, "conoce": false, "financia": false, "referente": false}, "eje": "Diaconía", "nombre": "UMCOR", "nota": "Iglesia Metodista Unida, EE. UU.; emergencias", "tipo": "eclesial", "id": "umcor"}];
 const LOCAL_KEY="hdo-actores";
 function loadLocalActors(){try{const x=JSON.parse(localStorage.getItem(LOCAL_KEY)||"null");if(Array.isArray(x))return x;}catch(e){}return ACTORS_SEED.map(a=>({...a}));}
 function saveLocalActors(){try{localStorage.setItem(LOCAL_KEY,JSON.stringify(ACTORS));}catch(e){}}
